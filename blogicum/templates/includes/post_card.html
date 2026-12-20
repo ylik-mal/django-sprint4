@@ -1,9 +1,46 @@
-<div class="card" style="width: 40rem;">
+
+@'
+<div class="card">
   <div class="card-body">
-    <h5 class="card-title">{{ post.title }}</h5>
-    <h6 class="card-subtitle mb-2 text-muted"><small>{{ post.pub_date|date:"d E Y" }} | {% if post.location %}{{ post.location.name }}{% else %}Планета Земля{% endif %}<br>
-    От автора @{{ post.author.username }} в категории {% include "includes/category_link.html" %}</small></h6>
-    <p class="card-text">{{ post.text|truncatewords:10 }}</p>
-    <a href="{% url 'blog:post_detail' post.id %}" class="card-link">Читать полный текст</a>
+    {% if post.image %}
+      <img src="{{ post.image.url }}" class="img-fluid mb-3" alt="{{ post.title }}">
+    {% endif %}
+
+    <h3>{{ post.title }}</h3>
+
+    <p>
+      {{ post.pub_date|date:"d E Y" }} |
+      {% if post.location %}
+        {{ post.location.name }}
+      {% else %}
+        Планета Земля
+      {% endif %}
+    </p>
+
+    <p>
+      Автор:
+      <a href="{% url 'blog:profile' post.author.username %}">
+        @{{ post.author.username }}
+      </a>
+    </p>
+
+    {% if post.category %}
+      <p>{% include "includes/category_link.html" %}</p>
+    {% endif %}
+
+    {% if not post.is_published %}
+      <p class="text-danger">Публикация снята с публикации.</p>
+    {% elif not post.category.is_published %}
+      <p class="text-danger">Категория снята с публикации.</p>
+    {% endif %}
+
+    <p>{{ post.text|truncatewords:10 }}</p>
+
+    <a href="{% url 'blog:post_detail' post.id %}">
+      Читать полный текст
+    </a>
+
+    <p>Комментарии ({{ post.comment_count }})</p>
   </div>
 </div>
+'@ | Set-Content -Encoding utf8 .\blogicum\templates\includes\post_card.html

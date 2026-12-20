@@ -1,0 +1,27 @@
+
+@'
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Комментарий{% endblock %}
+
+{% block content %}
+  {% if request.resolver_match.url_name == 'delete_comment' %}
+    <h1>Удаление комментария</h1>
+    <p>{{ comment.text }}</p>
+
+    <form method="post">
+      {% csrf_token %}
+      {% bootstrap_button button_type="submit" content="Удалить" %}
+    </form>
+  {% else %}
+    <h1>Редактирование комментария</h1>
+
+    <form method="post">
+      {% csrf_token %}
+      {% bootstrap_form form %}
+      {% bootstrap_button button_type="submit" content="Сохранить" %}
+    </form>
+  {% endif %}
+{% endblock %}
+'@ | Set-Content -Encoding utf8 .\blogicum\templates\blog\comment.html

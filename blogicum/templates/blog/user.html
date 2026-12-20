@@ -1,0 +1,17 @@
+
+@'
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Редактирование профиля{% endblock %}
+
+{% block content %}
+  <h1>Редактирование профиля</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% bootstrap_button button_type="submit" content="Сохранить" %}
+  </form>
+{% endblock %}
+'@ | Set-Content -Encoding utf8 .\blogicum\templates\blog\user.html

@@ -1,0 +1,36 @@
+﻿{% load django_bootstrap5 %}
+
+<h4 class="mb-3">Комментарии</h4>
+
+{% if user.is_authenticated %}
+  <form method="post" action="{% url 'blog:add_comment' post.id %}">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% bootstrap_button button_type="submit" content="Отправить" %}
+  </form>
+{% endif %}
+
+{% for comment in comments %}
+  <div class="card my-3">
+    <div class="card-body">
+      <h6>
+        <a href="{% url 'blog:profile' comment.author.username %}">
+          @{{ comment.author.username }}
+        </a>
+      </h6>
+      <small>{{ comment.created_at|date:"d E Y H:i" }}</small>
+      <p>{{ comment.text|linebreaksbr }}</p>
+
+      {% if user == comment.author %}
+        <a class="btn btn-sm text-muted" href="{% url 'blog:edit_comment' post.id comment.id %}">
+          Редактировать комментарий
+        </a>
+        <a class="btn btn-sm text-muted" href="{% url 'blog:delete_comment' post.id comment.id %}">
+          Удалить комментарий
+        </a>
+      {% endif %}
+    </div>
+  </div>
+{% empty %}
+  <p>Пока нет комментариев.</p>
+{% endfor %}

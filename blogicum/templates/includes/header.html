@@ -1,30 +1,49 @@
-{% load static %}
+﻿{% load static %}
+
 <header>
-  <nav class="navbar navbar-light" style="background-color: lightskyblue">
+  <nav class="navbar navbar-light bg-light">
     <div class="container">
       <a class="navbar-brand" href="{% url 'blog:index' %}">
-        <img src="{% static 'img/logo.png' %}" width="30" height="30" class="d-inline-block align-top" alt="">
         Блогикум
       </a>
-      {% with request.resolver_match.view_name as view_name %}
-        <ul class="nav  nav-pills">
+
+      <ul class="nav nav-pills align-items-center">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'blog:index' %}">Главная</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'pages:about' %}">О проекте</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'pages:rules' %}">Наши правила</a>
+        </li>
+
+        {% if user.is_authenticated %}
           <li class="nav-item">
-            <a class="nav-link {% if view_name == 'blog:index' %} active {% endif %}" href="{% url 'blog:index' %}">
-              Лента записей
+            <a class="nav-link" href="{% url 'blog:create_post' %}">
+              Написать публикацию
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link {% if view_name == 'pages:about' %} active {% endif %}" href="{% url 'pages:about' %}">
-              О проекте
+            <a class="nav-link" href="{% url 'blog:profile' user.username %}">
+              {{ user.username }}
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link {% if view_name == 'pages:rules' %} active {% endif %}" href="{% url 'pages:rules' %}">
-              Наши правила
-            </a>
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-link">Выйти</button>
+            </form>
           </li>
-        </ul>
-      {% endwith %}
+        {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login' %}">Войти</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'registration' %}">Регистрация</a>
+          </li>
+        {% endif %}
+      </ul>
     </div>
   </nav>
 </header>
